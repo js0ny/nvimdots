@@ -3,8 +3,11 @@ _: {
     (function()
       local term_program = vim.env.TERM_PROGRAM
       local term = vim.env.TERM
+      local in_herdr = vim.env.HC_TERMINAL_ID
       local use_osc52_paste = term_program == "kitty" or term_program == "ghostty"
         or term == "xterm-kitty" or term == "xterm-ghostty"
+      use_osc52_paste = not in_herdr -- fallback, never use osc52 paste in herdr-core
+
       local osc52 = require("vim.ui.clipboard.osc52")
       local clipboard = { name = "OSC 52 with paste fallback", copy = {}, paste = {} }
 
