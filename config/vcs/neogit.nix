@@ -1,12 +1,7 @@
-{ pkgs, ... }:
+{ ... }:
 {
   plugins.neogit = {
     enable = true;
-    package = pkgs.vimPlugins.neogit.overrideAttrs (old: {
-      patches = (old.patches or [ ]) ++ [
-        ../../patch/neogit-hide-config-queries.patch
-      ];
-    });
     settings = {
       console_timeout = 0;
       auto_show_console_on = "error";
