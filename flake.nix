@@ -87,7 +87,13 @@
     };
   inputs = {
     nixpkgs.follows = "js0ny-packages/nixpkgs";
-    nixvim.url = "github:nix-community/nixvim";
+    nixvim = {
+      url = "github:nix-community/nixvim";
+      inputs = {
+        nixpkgs.follows = "nixpkgs";
+        flake-parts.follows = "flake-parts";
+      };
+    };
     flake-parts.follows = "js0ny-packages/flake-parts";
     js0ny-packages.url = "github:js0ny/miscpkgs";
   };
